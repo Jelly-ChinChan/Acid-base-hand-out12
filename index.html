@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -239,7 +238,7 @@
       padding: 8px;
       border-radius: 5px;
       font-size: 0.81rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .sub-head {
@@ -256,9 +255,9 @@
       border: 1px solid var(--card-border);
       border-radius: 8px;
       padding: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans TC", monospace;
       font-size: 0.78rem;
-      line-height: 1.5;
+      line-height: 1.55;
       letter-spacing: -0.2px;
     }
 
@@ -273,6 +272,24 @@
       border-radius: 6px;
       border: 1px dashed var(--card-border);
       letter-spacing: -0.2px;
+    }
+
+    /* 純 HTML 分數排版（手機完美置中無橫向溢位） */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.2;
+    }
+    .frac-num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 2px 3px;
+    }
+    .frac-den {
+      padding: 2px 3px 0 3px;
     }
 
     /* ICE 化學平衡垂直對齊表 */
@@ -492,7 +509,7 @@
     <div class="board-header">
       <div class="main-title-wrap">
         <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
-        <h1>酸鹼中和滴定曲線：強鹼滴定弱酸 CH<sub>3</sub>COOH（K<sub>a</sub> ＝ 10<sup>-5</sup>）</h1>
+        <h1>酸鹼中和滴定曲線：強鹼滴定弱酸 CH<sub>3</sub>COOH（<i>K</i><sub>a</sub> ＝ 10<sup>-5</sup>）</h1>
         <span class="badge-pill">① 尚未滴定 · ② 滴定期間（半當量） · ③ 完全中和（當量點） · ④ 滴過頭</span>
       </div>
     </div>
@@ -531,11 +548,11 @@
 
         <div class="section-box">
           <div class="sub-head" style="color:var(--chalk-yellow);">📋 題幹條件與初始濃度反推</div>
-          <div style="font-size:0.77rem; line-height:1.48;">
+          <div style="font-size:0.77rem; line-height:1.5;">
             • <b>滴定液</b>：<span style="color:var(--chalk-cyan); font-weight:bold;">0.1 M NaOH</span>（單獨時 pH ＝ 13）<br>
-            • <b>待測液</b>：<span style="color:var(--chalk-pink); font-weight:bold;">a M CH<sub>3</sub>COOH</span>（10 mL，$K_a = 10^{-5}$）<br>
+            • <b>待測液</b>：<span style="color:var(--chalk-pink); font-weight:bold;"><i>a</i> M CH<sub>3</sub>COOH</span>（10 mL，<i>K</i><sub>a</sub> ＝ 10<sup>-5</sup>）<br>
             • <b>當量點條件</b>：加入 10 mL NaOH 達變色終點：<br>
-            <span style="font-family:monospace; color:var(--chalk-green); font-weight:bold;">0.1 × 10 ＝ a × 10 ⇒ a ＝ <span class="cloze">0.1 M</span></span>
+            <span style="font-family:monospace; color:var(--chalk-green); font-weight:bold;">0.1 × 10 ＝ <i>a</i> × 10 ⇒ <i>a</i> ＝ <span class="cloze">0.1 M</span></span>
           </div>
         </div>
 
@@ -590,16 +607,16 @@
               <td class="gold-glow"><i>x</i></td>
             </tr>
           </table>
-          <div style="font-size:0.75rem; color:var(--text-sub); margin-top:3px;">
-            由 $K_a = \dfrac{x \cdot x}{C} \Rightarrow x = [\text{H}^+] = \sqrt{C \cdot K_a}$（口訣：<b>氫乘</b>）
+          <div style="font-size:0.76rem; color:var(--text-sub); margin-top:4px; line-height:1.6;">
+            由 <i>K</i><sub>a</sub> ＝ <span class="frac"><span class="frac-num"><i>x</i> · <i>x</i></span><span class="frac-den"><i>C</i></span></span> ⇒ <i>x</i> ＝ [H<sup>+</sup>] ＝ √(<i>C</i> · <i>K</i><sub>a</sub>)（口訣：<b>氫乘</b>）
           </div>
         </div>
 
         <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
           <div class="sub-head" style="color:var(--chalk-yellow);">2. 點 ① pH 實算（V<sub>NaOH</sub> ＝ 0 mL）</div>
-          <div style="font-size:0.78rem; line-height:1.55;">
-            • 代入 $C = 0.1\text{ M}$、$K_a = 10^{-5}$：<br>
-            &nbsp;&nbsp;$[\text{H}^+] = \sqrt{0.1 \times 10^{-5}} = \sqrt{10^{-6}} =$ <span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">10<sup>-3</sup> M</span><br>
+          <div style="font-size:0.78rem; line-height:1.6;">
+            • 代入 <i>C</i> ＝ 0.1 M、<i>K</i><sub>a</sub> ＝ 10<sup>-5</sup>：<br>
+            &nbsp;&nbsp;[H<sup>+</sup>] ＝ √(0.1 × 10<sup>-5</sup>) ＝ √(10<sup>-6</sup>) ＝ <span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">10<sup>-3</sup> M</span><br>
             • 取負對數得起始酸鹼值：<br>
             &nbsp;&nbsp;<span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px;">
               pH ＝ <span class="cloze">3</span>
@@ -621,7 +638,7 @@
 
         <div class="section-box" style="border-left-color: var(--chalk-green);">
           <div class="sub-head" style="color:var(--chalk-green);">1. 緩衝溶液形成機制</div>
-          <div style="font-size:0.77rem; line-height:1.48;">
+          <div style="font-size:0.77rem; line-height:1.5;">
             滴入少量 <b style="color:var(--chalk-cyan);">NaOH</b> 後，部分弱酸被中和成共軛鹼：<br>
             <div class="chem-eq-hero" style="font-size:0.76rem; color:var(--chalk-yellow);">
               CH<sub>3</sub>COOH ＋ OH<sup>-</sup> → CH<sub>3</sub>COO<sup>-</sup> ＋ H<sub>2</sub>O
@@ -632,13 +649,13 @@
 
         <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
           <div class="sub-head" style="color:var(--chalk-yellow);">2. 點 ② 半當量點實算（V<sub>NaOH</sub> ＝ 5 mL）</div>
-          <div style="font-size:0.77rem; line-height:1.52;">
+          <div style="font-size:0.77rem; line-height:1.6;">
             • 緩衝液通用公式（口訣：<b>趴下 C</b>）：<br>
-            &nbsp;&nbsp;$[\text{H}^+] = K_a \times \dfrac{\text{共軛酸 } [\text{CH}_3\text{COOH}]}{\text{共軛鹼 } [\text{CH}_3\text{COO}^-]}$<br>
+            &nbsp;&nbsp;[H<sup>+</sup>] ＝ <i>K</i><sub>a</sub> × <span class="frac"><span class="frac-num" style="color:var(--chalk-pink);">共軛酸 [CH<sub>3</sub>COOH]</span><span class="frac-den" style="color:var(--chalk-cyan);">共軛鹼 [CH<sub>3</sub>COO<sup>-</sup>]</span></span><br>
             • <b>半當量點（5 mL）</b>：恰有一半弱酸轉為共軛鹼，兩者莫耳數相等（比值 ＝ 1）：<br>
-            &nbsp;&nbsp;$[\text{H}^+] = 10^{-5} \times 1 =$ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">10<sup>-5</sup> M</span><br>
+            &nbsp;&nbsp;[H<sup>+</sup>] ＝ 10<sup>-5</sup> × 1 ＝ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">10<sup>-5</sup> M</span><br>
             &nbsp;&nbsp;<span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px;">
-              pH ＝ pK<sub>a</sub> ＝ <span class="cloze">5</span>
+              pH ＝ p<i>K</i><sub>a</sub> ＝ <span class="cloze">5</span>
             </span>
           </div>
         </div>
@@ -691,19 +708,19 @@
               <td class="gold-glow"><i>y</i></td>
             </tr>
           </table>
-          <div style="font-size:0.74rem; color:var(--text-sub); margin-top:2px;">
-            $K_b = \dfrac{10^{-14}}{K_a} = \dfrac{10^{-14}}{10^{-5}} = 10^{-9}$，故 $[\text{OH}^-] = \sqrt{C' \cdot K_b}$
+          <div style="font-size:0.74rem; color:var(--text-sub); margin-top:4px; line-height:1.6;">
+            <i>K</i><sub>b</sub> ＝ <span class="frac"><span class="frac-num">10<sup>-14</sup></span><span class="frac-den"><i>K</i><sub>a</sub></span></span> ＝ <span class="frac"><span class="frac-num">10<sup>-14</sup></span><span class="frac-den">10<sup>-5</sup></span></span> ＝ 10<sup>-9</sup>，故 [OH<sup>-</sup>] ＝ √(<i>C'</i> · <i>K</i><sub>b</sub>)
           </div>
         </div>
 
         <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow); padding:7px;">
           <div class="sub-head" style="color:var(--chalk-yellow);">2. 點 ③ 當量點實算（V<sub>NaOH</sub> ＝ 10 mL）</div>
-          <div style="font-size:0.76rem; line-height:1.48;">
+          <div style="font-size:0.76rem; line-height:1.6;">
             • <b style="color:var(--chalk-red);">⚠️ 體積稀釋陷阱</b>（10 ＋ 10 ＝ 20 mL）：<br>
-            &nbsp;&nbsp;$C' = 0.1 \times \dfrac{10}{10 + 10} =$ <span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">0.05 M</span><br>
+            &nbsp;&nbsp;<i>C'</i> ＝ 0.1 × <span class="frac"><span class="frac-num">10</span><span class="frac-den">10 ＋ 10</span></span> ＝ <span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">0.05 M</span><br>
             • 代入水解公式：<br>
-            &nbsp;&nbsp;$[\text{OH}^-] = \sqrt{0.05 \times 10^{-9}} = \sqrt{50} \times 10^{-6}\text{ M}$<br>
-            &nbsp;&nbsp;$\text{pOH} = \frac{1}{2}(11 - \log 5) = 5.15$<br>
+            &nbsp;&nbsp;[OH<sup>-</sup>] ＝ √(0.05 × 10<sup>-9</sup>) ＝ √50 × 10<sup>-6</sup> M<br>
+            &nbsp;&nbsp;pOH ＝ ½(11 － log 5) ＝ 5.15<br>
             &nbsp;&nbsp;<span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px;">
               pH ＝ 14 － 5.15 ＝ <span class="cloze">8.85</span>
             </span>
@@ -735,17 +752,17 @@
 
         <div class="section-box" style="border-left-color: var(--chalk-cyan); padding:7px;">
           <div class="sub-head" style="color:var(--chalk-cyan);">1. 忽略水解原則（同離子抑制）</div>
-          <div style="font-size:0.76rem; line-height:1.46;">
-            燒杯內同時有 <b style="color:var(--chalk-cyan);">CH<sub>3</sub>COO<sup>-</sup></b> 與過量 <b style="color:var(--chalk-cyan);">NaOH</b>，但強鹼解離的 $\text{OH}^-$ 遠大於鹽類水解產生的 $\text{OH}^-$，故<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">忽略 CH<sub>3</sub>COO<sup>-</sup> 水解</span>，直接算過量 NaOH 稀釋濃度即可！
+          <div style="font-size:0.76rem; line-height:1.5;">
+            燒杯內同時有 <b style="color:var(--chalk-cyan);">CH<sub>3</sub>COO<sup>-</sup></b> 與過量 <b style="color:var(--chalk-cyan);">NaOH</b>，但強鹼解離的 OH<sup>-</sup> 遠大於鹽類水解產生的 OH<sup>-</sup>，故<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">忽略 CH<sub>3</sub>COO<sup>-</sup> 水解</span>，直接算過量 NaOH 稀釋濃度即可！
           </div>
         </div>
 
         <div class="reaction-box" style="border-left: 3px solid var(--chalk-green); padding:7px;">
           <div class="sub-head" style="color:var(--chalk-green);">2. 點 ④ 實算（共滴入 15 mL NaOH）</div>
-          <div style="font-size:0.76rem; line-height:1.48;">
+          <div style="font-size:0.76rem; line-height:1.6;">
             • 超過當量點 5 mL，總體積 10 ＋ 15 ＝ 25 mL：<br>
-            &nbsp;&nbsp;$[\text{NaOH}] = 0.1 \times \dfrac{5}{10 + 15} =$ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">0.02 M</span><br>
-            • $[\text{OH}^-] = 2 \times 10^{-2}\text{ M} \Rightarrow \text{pOH} = 2 - \log 2 = 1.7$<br>
+            &nbsp;&nbsp;[NaOH] ＝ 0.1 × <span class="frac"><span class="frac-num">5</span><span class="frac-den">10 ＋ 15</span></span> ＝ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">0.02 M</span><br>
+            • [OH<sup>-</sup>] ＝ 2 × 10<sup>-2</sup> M ⇒ pOH ＝ 2 － log 2 ＝ 1.7<br>
             • <span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block;">
               pH ＝ 14 － 1.7 ＝ <span class="cloze">12.3</span>
             </span>（無限滴加漸近 pH 13）
@@ -763,7 +780,7 @@
     <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
         <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
-          <span>🧠 【展氏新解】延伸思維：滴定曲線斜率變化與弱酸強度（K<sub>a</sub>）的影響</span>
+          <span>🧠 【展氏新解】延伸思維：滴定曲線斜率變化與弱酸強度（<i>K</i><sub>a</sub>）的影響</span>
         </div>
         <span style="font-size: 0.78rem; background: rgba(192,132,252,0.18); border: 1px solid #a855f7; color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">最佳緩衝區 · 稀釋效應 · Ka 大小與突躍幅度</span>
       </div>
@@ -776,7 +793,7 @@
             📌 A. 為什麼曲線在「半當量點（5 mL）」附近特別平緩？
           </div>
           <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
-            觀察圖 1 曲線可以發現，在 0 mL 剛開始加入 NaOH 時 pH 会先微幅上升，接著在 <b>5 mL（半當量點）</b>附近出現一段極為平緩的平台區。這是因為此時溶液中弱酸與共軛鹼濃度比為 <b>1：1</b>，達到「最大緩衝容量」狀態，外加少量強鹼會被大量弱酸中和，使 pH 幾乎維持在 <b style="white-space:nowrap;">pH ＝ pK<sub>a</sub> ± 1</b> 的範圍內。
+            觀察圖 1 曲線可以發現，在 0 mL 剛開始加入 NaOH 時 pH 會先微幅上升，接著在 <b>5 mL（半當量點）</b>附近出現一段極為平緩的平台區。這是因為此時溶液中弱酸與共軛鹼濃度比為 <b>1：1</b>，達到「最大緩衝容量」狀態，外加少量強鹼會被大量弱酸中和，使 pH 幾乎維持在 <b style="white-space:nowrap;">pH ＝ p<i>K</i><sub>a</sub> ± 1</b> 的範圍內。
           </p>
         </div>
 
@@ -786,20 +803,20 @@
             📌 B. 計算四個階段時，哪些階段「不受體積稀釋」影響？
           </div>
           <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
-            這是最常考的觀念比較！在<b>第②階段（緩衝區）</b>計算 $[\text{H}^+] = K_a \times \frac{[\text{CH}_3\text{COOH}]}{[\text{CH}_3\text{COO}^-]}$ 時，由於分子與分母都在同一個燒杯中、總體積完全相同，因此體積會互相消掉，<b>直接用「莫耳數比」代入即可</b>；但<b>第③階段（當量點水解）</b>與<b>第④階段（滴過頭）</b>都必須除以「總體積」重新計算濃度！
+            這是最常考的觀念比較！在<b>第②階段（緩衝區）</b>計算 [H<sup>+</sup>] ＝ <i>K</i><sub>a</sub> × ([CH<sub>3</sub>COOH] / [CH<sub>3</sub>COO<sup>-</sup>]) 時，由於分子與分母都在同一個燒杯中、總體積完全相同，因此體積會互相消掉，<b>直接用「莫耳數比」代入即可</b>；但<b>第③階段（當量點水解）</b>與<b>第④階段（滴過頭）</b>都必須除以「總體積」重新計算濃度！
           </p>
         </div>
 
         <!-- 區塊 C -->
         <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
           <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem; margin-bottom:4px;">
-            📌 C. 若改用更弱的酸（例如 HCN，K<sub>a</sub> ＝ 10<sup>-9</sup>），曲線會怎麼變？
+            📌 C. 若改用更弱的酸（例如 HCN，<i>K</i><sub>a</sub> ＝ 10<sup>-9</sup>），曲線會怎麼變？
           </div>
           <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
-            若待測弱酸的 $K_a$ 變小（酸性更弱）：<br>
-            ① <b>起始點①與半當量點②的 pH 都會往上抬升</b>（因 pK<sub>a</sub> 變大）；<br>
-            ② <b>當量點③的 pH 也會更高</b>（因共軛鹼 $K_b = K_w / K_a$ 變大、水解更強）；<br>
-            ③ 整體<b>垂直突躍區間會大幅縮短</b>，若 $K_a$ 太小甚至會導致沒有任何指示劑能精準變色！
+            若待測弱酸的 <i>K</i><sub>a</sub> 變小（酸性更弱）：<br>
+            ① <b>起始點①與半當量點②的 pH 都會往上抬升</b>（因 p<i>K</i><sub>a</sub> 變大）；<br>
+            ② <b>當量點③的 pH 也會更高</b>（因共軛鹼 <i>K</i><sub>b</sub> ＝ <i>K</i><sub>w</sub> / <i>K</i><sub>a</sub> 變大、水解更強）；<br>
+            ③ 整體<b>垂直突躍區間會大幅縮短</b>，若 <i>K</i><sub>a</sub> 太小甚至會導致沒有任何指示劑能精準變色！
           </p>
         </div>
 
