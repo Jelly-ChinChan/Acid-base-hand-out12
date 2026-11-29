@@ -1,1 +1,1007 @@
 
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【展氏新解】酸鹼中和滴定曲線：強鹼滴定弱酸（CH₃COOH）四階段 pH 計算</title>
+  <style>
+    :root {
+      --bg-board: #142c1f;
+      --board-frame: #3d2314;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #67e8f9;
+      --chalk-orange: #fdba74;
+      --chalk-green: #86efac;
+      --chalk-red: #f87171;
+      --chalk-pink: #f472b6;
+      --highlight-bg: rgba(253, 224, 71, 0.18);
+      --section-box-bg: rgba(0, 0, 0, 0.22);
+      --reaction-bg: rgba(0, 0, 0, 0.35);
+      --diagram-bg: #142c1f;
+      --table-th-bg: rgba(255, 255, 255, 0.1);
+      --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+
+      --ext-card-bg: #131a2e;
+      --ext-card-border: #3b4261;
+      --ext-title: #c084fc;
+      --ext-badge-bg: rgba(192, 132, 252, 0.18);
+      --ext-badge-border: #a855f7;
+      --ext-inner-box: rgba(0, 0, 0, 0.3);
+    }
+
+    body.theme-paper {
+      --bg-board: #ffffff;
+      --board-frame: #94a3b8;
+      --card-bg: #f8fafc;
+      --card-border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --chalk-yellow: #92400e;
+      --chalk-cyan: #0284c7;
+      --chalk-orange: #c2410c;
+      --chalk-green: #15803d;
+      --chalk-red: #b91c1c;
+      --chalk-pink: #be185d;
+      --highlight-bg: #fef3c7;
+      --section-box-bg: #f1f5f9;
+      --reaction-bg: #e2e8f0;
+      --diagram-bg: #142c1f;
+      --table-th-bg: #e2e8f0;
+      --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+      --ext-card-bg: #f5f3ff;
+      --ext-card-border: #c7d2fe;
+      --ext-title: #4338ca;
+      --ext-badge-bg: #ede9fe;
+      --ext-badge-border: #6366f1;
+      --ext-inner-box: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+
+    body {
+      background-color: #08100c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      padding: 8px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-wrap: pretty;
+    }
+
+    body.theme-paper { background-color: #e2e8f0; }
+
+    .toolbar {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-paper .toolbar {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-tag {
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .toolbar-title { font-weight: 700; font-size: 0.88rem; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn-primary { background: #2563eb !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+    .board-container {
+      width: 100%;
+      max-width: 1680px;
+      background-color: var(--bg-board);
+      border: 8px solid var(--board-frame);
+      border-radius: 14px;
+      box-shadow: var(--box-shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) { .board-container { border-width: 5px; padding: 8px; } }
+
+    .board-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--card-border);
+      padding-bottom: 10px;
+    }
+
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .board-header h1 {
+      font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+      letter-spacing: 1.5px;
+      color: var(--chalk-yellow);
+      font-weight: 900;
+    }
+
+    .badge-pill {
+      font-size: 0.78rem;
+      background: var(--highlight-bg);
+      color: var(--chalk-cyan);
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid var(--chalk-cyan);
+      font-weight: 700;
+    }
+
+    /* 5 欄大黑板架構 */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1360px) { .board-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .board-grid { grid-template-columns: 1fr; } }
+
+    .col-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .col-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--chalk-yellow);
+      border-bottom: 2px solid var(--chalk-cyan);
+      padding-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .section-box {
+      background: var(--section-box-bg);
+      border-left: 3px solid var(--chalk-yellow);
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+
+    .sub-head {
+      font-weight: 900;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      letter-spacing: 0.3px;
+    }
+    body.theme-paper .sub-head { color: #1e293b; }
+
+    .reaction-box {
+      background: var(--reaction-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      letter-spacing: -0.2px;
+    }
+
+    .chem-eq-hero {
+      font-weight: 900;
+      color: var(--chalk-green);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 5px 4px;
+      margin: 4px 0;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 6px;
+      border: 1px dashed var(--card-border);
+      letter-spacing: -0.2px;
+    }
+
+    /* ICE 化學平衡垂直對齊表 */
+    .ice-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    .ice-table th, .ice-table td {
+      padding: 3px 3px;
+      text-align: center;
+      border: 1px solid var(--card-border);
+    }
+    .ice-table th { background: var(--table-th-bg); font-weight: 800; }
+
+    .gold-glow {
+      background: rgba(253, 224, 71, 0.25) !important;
+      color: var(--chalk-yellow) !important;
+      font-weight: 900 !important;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.8), 0 0 15px rgba(253, 224, 71, 0.5);
+      border: 1.5px solid var(--chalk-yellow) !important;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.4);
+      animation: goldPulse 2s infinite alternate;
+    }
+
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 5px rgba(253, 224, 71, 0.4); }
+      100% { box-shadow: 0 0 14px rgba(253, 224, 71, 0.8); }
+    }
+
+    .note-pill {
+      display: block;
+      text-align: center;
+      padding: 4px 7px;
+      border-radius: 4px;
+      background: var(--highlight-bg);
+      color: var(--chalk-yellow);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* 外插圖片預留容器（無縫融入黑板風格） */
+    .diagram-slot {
+      width: 100%;
+      background-color: var(--diagram-bg);
+      border-radius: 8px;
+      padding: 4px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .diagram-slot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .diagram-fallback {
+      display: none;
+      width: 100%;
+      min-height: 135px;
+      padding: 10px 8px;
+      border: 1.5px dashed var(--chalk-cyan);
+      border-radius: 6px;
+      background: rgba(20, 44, 31, 0.92);
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 0.75rem;
+      line-height: 1.48;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .diagram-caption {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 延伸思維專區響應式排版 */
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ext-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 挖空模式樣式 */
+    .cloze { transition: background-color 0.2s ease, color 0.2s ease; cursor: default; }
+    body.cloze-mode .cloze {
+      background: #475569 !important;
+      color: transparent !important;
+      border-radius: 4px;
+      padding: 0 5px;
+      margin: 0 1px;
+      cursor: pointer !important;
+      user-select: none;
+      border: 1px dashed var(--chalk-yellow) !important;
+      display: inline-block;
+      vertical-align: baseline;
+      min-width: 1.5em;
+    }
+    body.cloze-mode.theme-paper .cloze { background: #cbd5e1 !important; border: 1px dashed #475569 !important; }
+    body.cloze-mode .cloze.revealed {
+      background: var(--highlight-bg) !important;
+      color: inherit !important;
+      border: 1.5px solid var(--chalk-green) !important;
+      cursor: pointer !important;
+    }
+
+    /* 測驗 Modal */
+    .quiz-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: none;
+      overflow-y: auto;
+      padding: 16px 8px;
+    }
+    .quiz-modal.active { display: flex; justify-content: center; align-items: flex-start; }
+    .quiz-card-container {
+      background: #0f172a; border: 2px solid #334155; border-radius: 12px;
+      width: 100%; max-width: 860px; color: #f8fafc; padding: 16px; margin: auto;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    body.theme-paper .quiz-card-container { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #475569; padding-bottom: 10px;
+    }
+    .quiz-stats-bar {
+      display: flex; justify-content: space-between;
+      background: rgba(255,255,255,0.06); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; align-items: center;
+    }
+    body.theme-paper .quiz-stats-bar { background: #f1f5f9; }
+    .question-block {
+      background: rgba(255,255,255,0.03); border: 1px solid #334155; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    body.theme-paper .question-block { background: #f8fafc; border-color: #e2e8f0; }
+    .q-badge { font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: #3b82f6; color: #fff; width: fit-content; }
+    .option-list { display: flex; flex-direction: column; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 12px; border-radius: 6px;
+      background: rgba(255,255,255,0.05); border: 1px solid #475569; color: inherit; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    body.theme-paper .opt-btn { background: #ffffff; border-color: #cbd5e1; }
+    .opt-btn.correct { background: #14532d !important; border-color: #22c55e !important; color: #86efac !important; font-weight: bold; }
+    body.theme-paper .opt-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+    .opt-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fca5a5 !important; font-weight: bold; }
+    body.theme-paper .opt-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+    .expl-box {
+      margin-top: 4px; padding: 8px; background: rgba(0,0,0,0.3);
+      border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 0.82rem; display: none; line-height: 1.5;
+    }
+    body.theme-paper .expl-box { background: #f1f5f9; }
+    .expl-box.show { display: block; }
+
+    .footer {
+      text-align: center; padding: 14px 0 6px 0; border-top: 1px dashed var(--card-border);
+      font-size: 0.8rem; color: var(--text-sub); display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .footer-copyright { font-weight: 800; color: var(--chalk-yellow); letter-spacing: 1px; }
+
+    @media print {
+      .toolbar, .quiz-modal { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      .board-container { border: none !important; box-shadow: none !important; max-width: 100% !important; }
+      @page { size: A4 landscape; margin: 4mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 控制工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-title-wrap">
+      <span class="brand-tag">展氏新解</span>
+      <span class="toolbar-title">酸鹼中和滴定曲線：強鹼滴定弱酸（CH₃COOH）四階段 pH 計算</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="openQuiz()">📝 進入隨堂測驗</button>
+      <button class="btn" onclick="toggleTheme()">🎨 切換黑板/紙本模式</button>
+      <button class="btn" onclick="toggleCloze()">✏️ 課堂挖空複習</button>
+      <button class="btn" onclick="window.print()">🖨️ 列印 A4 講義</button>
+    </div>
+  </div>
+
+  <div class="board-container">
+    
+    <!-- 頂部黑板標題 -->
+    <div class="board-header">
+      <div class="main-title-wrap">
+        <span class="brand-tag" style="font-size:0.95rem; padding:3px 8px;">展氏新解</span>
+        <h1>酸鹼中和滴定曲線：強鹼滴定弱酸 CH<sub>3</sub>COOH（K<sub>a</sub> ＝ 10<sup>-5</sup>）</h1>
+        <span class="badge-pill">① 尚未滴定 · ② 滴定期間（半當量） · ③ 完全中和（當量點） · ④ 滴過頭</span>
+      </div>
+    </div>
+
+    <!-- 五大核心欄位（完整對應板書結構） -->
+    <div class="board-grid">
+
+      <!-- 欄位一：題幹實驗配置與滴定曲線總覽 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>一、題幹條件與曲線總覽</span>
+          <span style="font-size:0.72rem; opacity:0.85;">pH－V 變化圖</span>
+        </div>
+
+        <!-- 外插圖形預留區 1：滴定曲線 -->
+        <div class="diagram-slot">
+          <img src="fig1_weak_acid_curve.jpg" alt="強鹼滴定弱酸pH-V曲線圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="diagram-fallback">
+            <b style="color:var(--chalk-yellow);">🖼️ 外插圖形預留區 1</b>
+            <span>請將配圖存為 <code style="color:var(--chalk-cyan);">fig1_weak_acid_curve.jpg</code></span>
+            <span style="font-size:0.7rem; opacity:0.85;">①(0, 3) → ②半當量(5, 5) → ③當量點(10, 8.85) → ④(15, 12.3)</span>
+          </div>
+          <div class="diagram-caption">圖 1：0.1 M NaOH 滴定 10 mL 0.1 M CH₃COOH 曲線</div>
+        </div>
+
+        <!-- 外插圖形預留區 2：題幹滴定裝置 -->
+        <div class="diagram-slot">
+          <img src="fig2_titration_burette.jpg" alt="滴定管與錐形瓶題幹圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="diagram-fallback">
+            <b style="color:var(--chalk-yellow);">🖼️ 外插圖形預留區 2</b>
+            <span>請將配圖存為 <code style="color:var(--chalk-cyan);">fig2_titration_burette.jpg</code></span>
+            <span style="font-size:0.7rem; opacity:0.85;">滴定管 0.1 M NaOH 滴入 10 mL a M CH₃COOH</span>
+          </div>
+          <div class="diagram-caption">圖 2：題幹滴定裝置與當量點計算</div>
+        </div>
+
+        <div class="section-box">
+          <div class="sub-head" style="color:var(--chalk-yellow);">📋 題幹條件與初始濃度反推</div>
+          <div style="font-size:0.77rem; line-height:1.48;">
+            • <b>滴定液</b>：<span style="color:var(--chalk-cyan); font-weight:bold;">0.1 M NaOH</span>（單獨時 pH ＝ 13）<br>
+            • <b>待測液</b>：<span style="color:var(--chalk-pink); font-weight:bold;">a M CH<sub>3</sub>COOH</span>（10 mL，$K_a = 10^{-5}$）<br>
+            • <b>當量點條件</b>：加入 10 mL NaOH 達變色終點：<br>
+            <span style="font-family:monospace; color:var(--chalk-green); font-weight:bold;">0.1 × 10 ＝ a × 10 ⇒ a ＝ <span class="cloze">0.1 M</span></span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          📌 展哥起手式：先用 N₁V₁＝N₂V₂ 算出弱酸初濃度！
+        </div>
+      </div>
+
+      <!-- 欄位二：階段 ① 尚未滴定 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>二、① 尚未滴定（0 mL）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">弱酸單獨解離</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-pink);">
+          <div class="sub-head" style="color:var(--chalk-pink);">1. 燒杯內主要物種與解離平衡</div>
+          <div style="font-size:0.77rem; line-height:1.45;">
+            燒杯內僅有 <b style="color:var(--chalk-pink);">0.1 M CH<sub>3</sub>COOH</b> 進行微弱解離：
+          </div>
+          <table class="ice-table">
+            <tr>
+              <th>階段</th>
+              <th style="color:var(--chalk-pink);">CH<sub>3</sub>COOH</th>
+              <th>⇌</th>
+              <th style="color:var(--chalk-cyan);">CH<sub>3</sub>COO<sup>-</sup></th>
+              <th>＋</th>
+              <th style="color:var(--chalk-pink);">H<sup>+</sup></th>
+            </tr>
+            <tr>
+              <td><b>初</b></td>
+              <td><i>C</i></td>
+              <td></td>
+              <td>0</td>
+              <td></td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><b>變</b></td>
+              <td>－<i>x</i></td>
+              <td></td>
+              <td>＋<i>x</i></td>
+              <td></td>
+              <td>＋<i>x</i></td>
+            </tr>
+            <tr>
+              <td><b>平</b></td>
+              <td>≈ <i>C</i></td>
+              <td></td>
+              <td><i>x</i></td>
+              <td></td>
+              <td class="gold-glow"><i>x</i></td>
+            </tr>
+          </table>
+          <div style="font-size:0.75rem; color:var(--text-sub); margin-top:3px;">
+            由 $K_a = \dfrac{x \cdot x}{C} \Rightarrow x = [\text{H}^+] = \sqrt{C \cdot K_a}$（口訣：<b>氫乘</b>）
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow);">
+          <div class="sub-head" style="color:var(--chalk-yellow);">2. 點 ① pH 實算（V<sub>NaOH</sub> ＝ 0 mL）</div>
+          <div style="font-size:0.78rem; line-height:1.55;">
+            • 代入 $C = 0.1\text{ M}$、$K_a = 10^{-5}$：<br>
+            &nbsp;&nbsp;$[\text{H}^+] = \sqrt{0.1 \times 10^{-5}} = \sqrt{10^{-6}} =$ <span class="cloze" style="color:var(--chalk-pink); font-weight:bold;">10<sup>-3</sup> M</span><br>
+            • 取負對數得起始酸鹼值：<br>
+            &nbsp;&nbsp;<span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px;">
+              pH ＝ <span class="cloze">3</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          💡 展哥口訣：弱酸單獨在瓶中，直接「氫乘」√(C·Ka)！
+        </div>
+      </div>
+
+      <!-- 欄位三：階段 ② 滴定期間（緩衝區與半當量點） -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>三、② 滴定期間（緩衝液）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">半當量點 5 mL</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-green);">
+          <div class="sub-head" style="color:var(--chalk-green);">1. 緩衝溶液形成機制</div>
+          <div style="font-size:0.77rem; line-height:1.48;">
+            滴入少量 <b style="color:var(--chalk-cyan);">NaOH</b> 後，部分弱酸被中和成共軛鹼：<br>
+            <div class="chem-eq-hero" style="font-size:0.76rem; color:var(--chalk-yellow);">
+              CH<sub>3</sub>COOH ＋ OH<sup>-</sup> → CH<sub>3</sub>COO<sup>-</sup> ＋ H<sub>2</sub>O
+            </div>
+            此時燒杯內同時共存 <b style="color:var(--chalk-pink);">CH<sub>3</sub>COOH</b> 與 <b style="color:var(--chalk-cyan);">CH<sub>3</sub>COO<sup>-</sup></b>，形成抵抗 pH 劇烈變化的<span class="cloze" style="color:var(--chalk-green); font-weight:bold;">緩衝液</span>！
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-cyan);">
+          <div class="sub-head" style="color:var(--chalk-yellow);">2. 點 ② 半當量點實算（V<sub>NaOH</sub> ＝ 5 mL）</div>
+          <div style="font-size:0.77rem; line-height:1.52;">
+            • 緩衝液通用公式（口訣：<b>趴下 C</b>）：<br>
+            &nbsp;&nbsp;$[\text{H}^+] = K_a \times \dfrac{\text{共軛酸 } [\text{CH}_3\text{COOH}]}{\text{共軛鹼 } [\text{CH}_3\text{COO}^-]}$<br>
+            • <b>半當量點（5 mL）</b>：恰有一半弱酸轉為共軛鹼，兩者莫耳數相等（比值 ＝ 1）：<br>
+            &nbsp;&nbsp;$[\text{H}^+] = 10^{-5} \times 1 =$ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">10<sup>-5</sup> M</span><br>
+            &nbsp;&nbsp;<span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px;">
+              pH ＝ pK<sub>a</sub> ＝ <span class="cloze">5</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🎯 展哥重點：半當量點時 [酸]＝[鹼]，pH 直接等於 pKa！
+        </div>
+      </div>
+
+      <!-- 欄位四：階段 ③ 完全中和（當量點鹽類水解） -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>四、③ 完全中和（當量點）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">10 mL · 鹽類水解</span>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan); padding:7px;">
+          <div class="sub-head" style="color:var(--chalk-cyan);">1. 當量點只剩 CH<sub>3</sub>COO<sup>-</sup> 水解</div>
+          <table class="ice-table">
+            <tr>
+              <th>階段</th>
+              <th style="color:var(--chalk-cyan);">CH<sub>3</sub>COO<sup>-</sup></th>
+              <th>＋ H<sub>2</sub>O ⇌</th>
+              <th style="color:var(--chalk-pink);">CH<sub>3</sub>COOH</th>
+              <th>＋</th>
+              <th style="color:var(--chalk-cyan);">OH<sup>-</sup></th>
+            </tr>
+            <tr>
+              <td><b>初</b></td>
+              <td><i>C'</i></td>
+              <td></td>
+              <td>0</td>
+              <td></td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><b>變</b></td>
+              <td>－<i>y</i></td>
+              <td></td>
+              <td>＋<i>y</i></td>
+              <td></td>
+              <td>＋<i>y</i></td>
+            </tr>
+            <tr>
+              <td><b>平</b></td>
+              <td>≈ <i>C'</i></td>
+              <td></td>
+              <td><i>y</i></td>
+              <td></td>
+              <td class="gold-glow"><i>y</i></td>
+            </tr>
+          </table>
+          <div style="font-size:0.74rem; color:var(--text-sub); margin-top:2px;">
+            $K_b = \dfrac{10^{-14}}{K_a} = \dfrac{10^{-14}}{10^{-5}} = 10^{-9}$，故 $[\text{OH}^-] = \sqrt{C' \cdot K_b}$
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-yellow); padding:7px;">
+          <div class="sub-head" style="color:var(--chalk-yellow);">2. 點 ③ 當量點實算（V<sub>NaOH</sub> ＝ 10 mL）</div>
+          <div style="font-size:0.76rem; line-height:1.48;">
+            • <b style="color:var(--chalk-red);">⚠️ 體積稀釋陷阱</b>（10 ＋ 10 ＝ 20 mL）：<br>
+            &nbsp;&nbsp;$C' = 0.1 \times \dfrac{10}{10 + 10} =$ <span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">0.05 M</span><br>
+            • 代入水解公式：<br>
+            &nbsp;&nbsp;$[\text{OH}^-] = \sqrt{0.05 \times 10^{-9}} = \sqrt{50} \times 10^{-6}\text{ M}$<br>
+            &nbsp;&nbsp;$\text{pOH} = \frac{1}{2}(11 - \log 5) = 5.15$<br>
+            &nbsp;&nbsp;<span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block; margin-top:2px;">
+              pH ＝ 14 － 5.15 ＝ <span class="cloze">8.85</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="note-pill">
+          ⚠️ 展哥提醒：當量點體積變兩倍，濃度務必先除以 2！
+        </div>
+      </div>
+
+      <!-- 欄位五：階段 ④ 滴過頭與四階段燒杯演變 -->
+      <div class="col-card">
+        <div class="col-title">
+          <span>五、④ 滴過頭（15 mL）</span>
+          <span style="font-size:0.72rem; opacity:0.85;">過量強鹼主導</span>
+        </div>
+
+        <!-- 外插圖形預留區 3：四階段燒杯演變 -->
+        <div class="diagram-slot">
+          <img src="fig3_four_beakers.jpg" alt="滴定四階段燒杯物種演變圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="diagram-fallback">
+            <b style="color:var(--chalk-yellow);">🖼️ 外插圖形預留區 3</b>
+            <span>請將配圖存為 <code style="color:var(--chalk-cyan);">fig3_four_beakers.jpg</code></span>
+            <span style="font-size:0.7rem; opacity:0.85;">①CH₃COOH → ②緩衝液 → ③CH₃COO⁻ → ④CH₃COO⁻+NaOH</span>
+          </div>
+          <div class="diagram-caption">圖 3：滴定四階段燒杯內主要物種演變圖</div>
+        </div>
+
+        <div class="section-box" style="border-left-color: var(--chalk-cyan); padding:7px;">
+          <div class="sub-head" style="color:var(--chalk-cyan);">1. 忽略水解原則（同離子抑制）</div>
+          <div style="font-size:0.76rem; line-height:1.46;">
+            燒杯內同時有 <b style="color:var(--chalk-cyan);">CH<sub>3</sub>COO<sup>-</sup></b> 與過量 <b style="color:var(--chalk-cyan);">NaOH</b>，但強鹼解離的 $\text{OH}^-$ 遠大於鹽類水解產生的 $\text{OH}^-$，故<span class="cloze" style="color:var(--chalk-yellow); font-weight:bold;">忽略 CH<sub>3</sub>COO<sup>-</sup> 水解</span>，直接算過量 NaOH 稀釋濃度即可！
+          </div>
+        </div>
+
+        <div class="reaction-box" style="border-left: 3px solid var(--chalk-green); padding:7px;">
+          <div class="sub-head" style="color:var(--chalk-green);">2. 點 ④ 實算（共滴入 15 mL NaOH）</div>
+          <div style="font-size:0.76rem; line-height:1.48;">
+            • 超過當量點 5 mL，總體積 10 ＋ 15 ＝ 25 mL：<br>
+            &nbsp;&nbsp;$[\text{NaOH}] = 0.1 \times \dfrac{5}{10 + 15} =$ <span class="cloze" style="color:var(--chalk-cyan); font-weight:bold;">0.02 M</span><br>
+            • $[\text{OH}^-] = 2 \times 10^{-2}\text{ M} \Rightarrow \text{pOH} = 2 - \log 2 = 1.7$<br>
+            • <span class="gold-glow" style="padding:1px 6px; border-radius:4px; display:inline-block;">
+              pH ＝ 14 － 1.7 ＝ <span class="cloze">12.3</span>
+            </span>（無限滴加漸近 pH 13）
+          </div>
+        </div>
+
+        <div class="note-pill">
+          🚀 展哥速解：過量強鹼在場，弱鹼水解直接無視！
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 延伸思維專區 -->
+    <div class="extension-container" style="background: var(--ext-card-bg); border: 2px solid var(--ext-card-border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--ext-badge-border); padding-bottom: 8px;">
+        <div style="font-size: 1.05rem; font-weight: 900; color: var(--ext-title); display: flex; align-items: center; gap: 8px;">
+          <span>🧠 【展氏新解】延伸思維：滴定曲線斜率變化與弱酸強度（K<sub>a</sub>）的影響</span>
+        </div>
+        <span style="font-size: 0.78rem; background: rgba(192,132,252,0.18); border: 1px solid #a855f7; color: var(--ext-title); padding: 2px 8px; border-radius: 20px; font-weight: 800;">最佳緩衝區 · 稀釋效應 · Ka 大小與突躍幅度</span>
+      </div>
+
+      <div class="ext-grid">
+        
+        <!-- 區塊 A -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
+          <div style="font-weight:800; color:var(--chalk-cyan); font-size:0.88rem; margin-bottom:4px;">
+            📌 A. 為什麼曲線在「半當量點（5 mL）」附近特別平緩？
+          </div>
+          <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
+            觀察圖 1 曲線可以發現，在 0 mL 剛開始加入 NaOH 時 pH 会先微幅上升，接著在 <b>5 mL（半當量點）</b>附近出現一段極為平緩的平台區。這是因為此時溶液中弱酸與共軛鹼濃度比為 <b>1：1</b>，達到「最大緩衝容量」狀態，外加少量強鹼會被大量弱酸中和，使 pH 幾乎維持在 <b style="white-space:nowrap;">pH ＝ pK<sub>a</sub> ± 1</b> 的範圍內。
+          </p>
+        </div>
+
+        <!-- 區塊 B -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
+          <div style="font-weight:800; color:var(--chalk-orange); font-size:0.88rem; margin-bottom:4px;">
+            📌 B. 計算四個階段時，哪些階段「不受體積稀釋」影響？
+          </div>
+          <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
+            這是最常考的觀念比較！在<b>第②階段（緩衝區）</b>計算 $[\text{H}^+] = K_a \times \frac{[\text{CH}_3\text{COOH}]}{[\text{CH}_3\text{COO}^-]}$ 時，由於分子與分母都在同一個燒杯中、總體積完全相同，因此體積會互相消掉，<b>直接用「莫耳數比」代入即可</b>；但<b>第③階段（當量點水解）</b>與<b>第④階段（滴過頭）</b>都必須除以「總體積」重新計算濃度！
+          </p>
+        </div>
+
+        <!-- 區塊 C -->
+        <div style="background: var(--ext-inner-box); border: 1px solid var(--card-border); border-radius: 8px; padding: 11px; font-size: 0.84rem;">
+          <div style="font-weight:800; color:var(--chalk-yellow); font-size:0.88rem; margin-bottom:4px;">
+            📌 C. 若改用更弱的酸（例如 HCN，K<sub>a</sub> ＝ 10<sup>-9</sup>），曲線會怎麼變？
+          </div>
+          <p style="font-size:0.79rem; color:var(--text-sub); line-height:1.55;">
+            若待測弱酸的 $K_a$ 變小（酸性更弱）：<br>
+            ① <b>起始點①與半當量點②的 pH 都會往上抬升</b>（因 pK<sub>a</sub> 變大）；<br>
+            ② <b>當量點③的 pH 也會更高</b>（因共軛鹼 $K_b = K_w / K_a$ 變大、水解更強）；<br>
+            ③ 整體<b>垂直突躍區間會大幅縮短</b>，若 $K_a$ 太小甚至會導致沒有任何指示劑能精準變色！
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 頁尾版權 -->
+    <div class="footer">
+      <div>展氏新解 · 酸鹼中和滴定曲線：強鹼滴定弱酸（CH₃COOH）四階段 pH 計算</div>
+      <div class="footer-copyright">© 展氏新解 版權所有</div>
+      <div style="font-size:0.78rem; opacity:0.85; margin-top:4px;">
+        👀 累計點閱：<span id="pageViews" style="color:var(--chalk-yellow); font-weight:bold;">312</span> 次
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 隨堂測驗 Modal -->
+  <div id="quizModal" class="quiz-modal">
+    <div class="quiz-card-container">
+      <div class="quiz-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="brand-tag">展氏新解</span>
+          <h2 style="font-size:1.15rem; font-weight:900;">強鹼滴定弱酸四階段 pH 計算即時檢測</h2>
+        </div>
+        <button class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="closeQuiz()">✕ 關閉返回講義</button>
+      </div>
+
+      <div class="quiz-stats-bar">
+        <span>已作答：<b id="answeredCount">0</b> / <span id="totalCount">4</span> 題</span>
+        <span>答對率：<b id="accuracyRate" style="color:var(--chalk-yellow);">0%</b></span>
+        <button class="btn" style="padding:2px 8px; font-size:0.75rem;" onclick="resetQuiz()">🔄 全部重置</button>
+      </div>
+
+      <div id="quizList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        level: "階段② 半當量點緩衝計算",
+        question: "以 0.10 M NaOH 滴定 20.0 mL 0.10 M 某單質子弱酸 HA（已知 K<sub>a</sub> ＝ 2.0 × 10⁻⁵），當滴入 10.0 mL NaOH 時，溶液的 pH 值最接近下列何者？（log 2 ＝ 0.3）",
+        options: [
+          "A. 3.0",
+          "B. 4.7",
+          "C. 5.3",
+          "D. 8.8",
+          "E. 9.3"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• 達當量點需消耗 20.0 mL NaOH，因此滴入 10.0 mL 時恰好到達<b>半當量點</b>。<br>• 此時溶液中 [HA] ＝ [A⁻]，代入緩衝液公式 [H⁺] ＝ K<sub>a</sub> × ([HA]/[A⁻]) ＝ K<sub>a</sub> ＝ 2.0 × 10⁻⁵ M。<br>• pH ＝ 5 － log 2 ＝ 5 － 0.3 ＝ <b>4.7</b>。故選 B。"
+      },
+      {
+        id: 2,
+        level: "階段③ 當量點鹽類水解（體積稀釋）",
+        question: "承上題，當滴入 20.0 mL 0.10 M NaOH 恰好到達「當量點」時，下列關於此時溶液的敘述何者正確？（K<sub>a</sub> ＝ 2.0 × 10⁻⁵，√5 ≒ 2.24，log 2.24 ≒ 0.35）",
+        options: [
+          "A. 溶液中主要溶質為未解離的 HA，溶液呈酸性",
+          "B. 計算水解時，A⁻ 的初始濃度仍為 0.10 M",
+          "C. A⁻ 的水解常數 K<sub>b</sub> ＝ 2.0 × 10⁻⁹",
+          "D. 溶液的 [OH⁻] ＝ √(0.05 × 5.0 × 10⁻¹⁰) ＝ 5.0 × 10⁻⁶ M，pH ＝ 8.7",
+          "E. 當量點 pH 必等於 7.0，可選用甲基橙作為指示劑"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 體積由 20 mL 變為 20 ＋ 20 ＝ 40 mL，故 [A⁻] 稀釋為 0.10 × (20/40) ＝ <b>0.05 M</b>。<br>• K<sub>b</sub> ＝ 10⁻¹⁴ / (2.0 × 10⁻⁵) ＝ <b>5.0 × 10⁻¹⁰</b>。<br>• [OH⁻] ＝ √(0.05 × 5.0 × 10⁻¹⁰) ＝ √(25 × 10⁻¹²) ＝ 5.0 × 10⁻⁶ M，pOH ＝ 6 － log 5 ＝ 5.3，pH ＝ 14 － 5.3 ＝ <b>8.7</b>。故選 D。"
+      },
+      {
+        id: 3,
+        level: "階段④ 滴過頭濃度計算",
+        question: "以 0.10 M NaOH 滴定 10.0 mL 0.10 M CH₃COOH（K<sub>a</sub> ＝ 10⁻⁵），若不小心滴過頭，總共滴入了 30.0 mL NaOH，此時溶液的 pH 值為多少？（log 2 ＝ 0.3）",
+        options: [
+          "A. 11.3",
+          "B. 12.0",
+          "C. 12.3",
+          "D. 12.7",
+          "E. 13.0"
+        ],
+        answer: 3,
+        explanation: "【展氏新解解析】：<br>• 當量點僅需 10.0 mL NaOH，滴入 30.0 mL 代表過量了 30.0 － 10.0 ＝ <b>20.0 mL</b> 的 0.10 M NaOH，總體積為 10.0 ＋ 30.0 ＝ <b>40.0 mL</b>。<br>• 忽略 CH₃COO⁻ 水解，[OH⁻] ＝ 0.10 × (20.0 / 40.0) ＝ 0.05 M ＝ 5.0 × 10⁻² M。<br>• pOH ＝ 2 － log 5 ＝ 2 － 0.7 ＝ 1.3，故 pH ＝ 14 － 1.3 ＝ <b>12.7</b>。故選 D。"
+      },
+      {
+        id: 4,
+        level: "四大階段微觀物種判斷",
+        question: "在「強鹼（NaOH）滴定弱酸（CH₃COOH）」的過程中，下列各階段燒杯內主要溶質微粒（不計水與 Na⁺）的配對，何者正確？",
+        options: [
+          "A. 尚未滴定（0 mL）：只有 CH₃COO⁻ 與 H⁺",
+          "B. 滴定期間（未達當量點）：CH₃COOH 與 CH₃COO⁻ 共存形成緩衝液",
+          "C. 完全中和（當量點）：CH₃COOH 與 OH⁻ 濃度完全相等",
+          "D. 滴過頭（超過當量點）：只剩下 NaOH，完全沒有 CH₃COO⁻",
+          "E. 無論滴入多少 NaOH，溶液的 pH 永遠不可能超過 12"
+        ],
+        answer: 1,
+        explanation: "【展氏新解解析】：<br>• A 錯：尚未滴定時主要為未解離的 CH₃COOH 分子。<br>• B 對：部分弱酸被中和成 CH₃COO⁻，兩者共存構成緩衝溶液。<br>• C 錯：當量點時弱酸恰好耗盡，主要溶質為 CH₃COO⁻ 進行水解。<br>• D 錯：滴過頭時燒杯內同時存在 CH₃COO⁻ 與過量的 NaOH，只是計算 pH 時可忽略 CH₃COO⁻ 的微弱水解。故選 B。"
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizList');
+      container.innerHTML = '';
+      document.getElementById('totalCount').innerText = QUESTION_BANK.length;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const qCard = document.createElement('div');
+        qCard.className = 'question-block';
+
+        let optsHtml = q.options.map((opt, optIdx) => `
+          <button class="opt-btn" id="btn_${q.id}_${optIdx}" onclick="selectAnswer(${q.id}, ${optIdx}, ${q.answer})">
+            ${opt}
+          </button>
+        `).join('');
+
+        qCard.innerHTML = `
+          <div>
+            <span class="q-badge">${q.level}</span>
+            <div style="font-weight: 800; font-size: 0.92rem; line-height: 1.5; margin-top: 4px;">第 ${idx + 1} 題：${q.question}</div>
+          </div>
+          <div class="option-list">${optsHtml}</div>
+          <div class="expl-box" id="expl_${q.id}">${q.explanation}</div>
+        `;
+        container.appendChild(qCard);
+      });
+      updateStats();
+    }
+
+    function selectAnswer(qid, selectedIdx, correctIdx) {
+      if (userAnswers[qid] !== undefined) return;
+      userAnswers[qid] = selectedIdx;
+      const q = QUESTION_BANK.find(item => item.id === qid);
+
+      q.options.forEach((_, optIdx) => {
+        const btn = document.getElementById(`btn_${qid}_${optIdx}`);
+        btn.disabled = true;
+        if (optIdx === correctIdx) {
+          btn.classList.add('correct');
+          btn.innerHTML += ' ✓ (正確)';
+        }
+      });
+
+      if (selectedIdx !== correctIdx) {
+        const wrongBtn = document.getElementById(`btn_${qid}_${selectedIdx}`);
+        wrongBtn.classList.add('wrong');
+        wrongBtn.innerHTML += ' ✕ (您的選擇)';
+      }
+
+      document.getElementById(`expl_${qid}`).classList.add('show');
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const answeredCount = answeredKeys.length;
+      document.getElementById('answeredCount').innerText = answeredCount;
+
+      let correctCount = 0;
+      answeredKeys.forEach(qid => {
+        const q = QUESTION_BANK.find(item => item.id == qid);
+        if (userAnswers[qid] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById('accuracyRate').innerText = accuracy + '%';
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+      renderQuiz();
+    }
+
+    function openQuiz() {
+      document.getElementById('quizModal').classList.add('active');
+      renderQuiz();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-paper');
+    }
+
+    function toggleCloze() {
+      document.body.classList.toggle('cloze-mode');
+      document.querySelectorAll('.cloze').forEach(el => el.classList.remove('revealed'));
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('cloze-mode')) return;
+      const clozeTarget = e.target.closest('.cloze');
+      if (clozeTarget) {
+        e.stopPropagation();
+        clozeTarget.classList.toggle('revealed');
+      }
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
