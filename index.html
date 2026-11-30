@@ -274,6 +274,13 @@
       letter-spacing: -0.2px;
     }
 
+    /* 底線標示未知數 c */
+    .c-ul {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
     /* 純 HTML 分數排版（手機完美置中無橫向溢位） */
     .frac {
       display: inline-flex;
@@ -541,7 +548,7 @@
           <div class="diagram-fallback">
             <b style="color:var(--chalk-yellow);">🖼️ 外插圖形預留區 2</b>
             <span>請將配圖存為 <code style="color:var(--chalk-cyan);">fig2_titration_burette.jpg</code></span>
-            <span style="font-size:0.7rem; opacity:0.85;">滴定管 0.1 M NaOH 滴入 10 mL a M CH₃COOH</span>
+            <span style="font-size:0.7rem; opacity:0.85;">滴定管 0.1 M NaOH 滴入 10 mL <span class="c-ul">c</span> M CH₃COOH</span>
           </div>
           <div class="diagram-caption">圖 2：題幹滴定裝置與當量點計算</div>
         </div>
@@ -550,9 +557,9 @@
           <div class="sub-head" style="color:var(--chalk-yellow);">📋 題幹條件與初始濃度反推</div>
           <div style="font-size:0.77rem; line-height:1.5;">
             • <b>滴定液</b>：<span style="color:var(--chalk-cyan); font-weight:bold;">0.1 M NaOH</span>（單獨時 pH ＝ 13）<br>
-            • <b>待測液</b>：<span style="color:var(--chalk-pink); font-weight:bold;"><i>a</i> M CH<sub>3</sub>COOH</span>（10 mL，<i>K</i><sub>a</sub> ＝ 10<sup>-5</sup>）<br>
+            • <b>待測液</b>：<span style="color:var(--chalk-pink); font-weight:bold;"><span class="c-ul">c</span> M CH<sub>3</sub>COOH</span>（10 mL，<i>K</i><sub>a</sub> ＝ 10<sup>-5</sup>）<br>
             • <b>當量點條件</b>：加入 10 mL NaOH 達變色終點：<br>
-            <span style="font-family:monospace; color:var(--chalk-green); font-weight:bold;">0.1 × 10 ＝ <i>a</i> × 10 ⇒ <i>a</i> ＝ <span class="cloze">0.1 M</span></span>
+            <span style="font-family:monospace; color:var(--chalk-green); font-weight:bold;">0.1 × 10 ＝ <span class="c-ul">c</span> × 10 ⇒ c ＝ <span class="cloze">0.1 M</span></span>
           </div>
         </div>
 
